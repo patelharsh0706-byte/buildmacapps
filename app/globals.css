@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #faf9f6;
+  --fg: #16161a;
+  --muted: #6b6b76;
+  --card: #ffffff;
+  --line: #e7e5df;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --soft: #eeedfb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0e0e11;
+    --fg: #ededf0;
+    --muted: #9a9aa6;
+    --card: #17171c;
+    --line: #2a2a32;
+    --accent: #8b85ff;
+    --accent-fg: #0e0e11;
+    --soft: #1d1c33;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-soft: var(--soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Logo: tiles pop in one by one, hold, clear, repeat. */
+.logo-tile {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.logo-animated {
+  animation: logo-float 4s ease-in-out infinite;
+  filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--accent) 35%, transparent));
+}
+
+.logo-animated .logo-tile {
+  animation: logo-build 4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite both;
+}
+
+@keyframes logo-build {
+  0% { transform: scale(0); opacity: 0; }
+  12% { transform: scale(1); opacity: 1; }
+  82% { transform: scale(1); opacity: 1; }
+  92%, 100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Orbit mark: the bright segment steps round the ring, the centre breathes. */
+.orbit-spin {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.orbit-core {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.logo-animated .orbit-spin {
+  animation: orbit-spin 4.2s steps(6) infinite;
+}
+
+.logo-animated .orbit-core {
+  animation: orbit-core 1.4s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-core {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.75); }
+}
+
+/* Tidy mark: rows start scattered (--from), line up, hold, scatter again. */
+.tidy-row {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.logo-animated .tidy-row {
+  animation: tidy-sort 4s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+}
+
+@keyframes tidy-sort {
+  0%, 18% { transform: var(--from); }
+  36%, 82% { transform: none; }
+  96%, 100% { transform: var(--from); }
+}
+
+/* Each app page carries its own accent colour. */
+.theme-orbit {
+  --accent: #d9500a;
+  --soft: #fdeee3;
+}
+
+.theme-tidy {
+  --accent: #0b8a6a;
+  --soft: #e2f5ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-orbit {
+    --accent: #ff9455;
+    --soft: #2b1b12;
+  }
+
+  .theme-tidy {
+    --accent: #3fd4a6;
+    --soft: #11261f;
+  }
+}
+
+/* Status dot in the hero pill. */
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #22a559;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* The app icon in the install picture slides towards Applications and back. */
+.install-drag {
+  animation: install-drag 3.2s ease-in-out infinite;
+}
+
+@keyframes install-drag {
+  0%, 15% { transform: none; opacity: 1; }
+  55% { transform: translateX(150%) scale(0.85); opacity: 0.35; }
+  60% { transform: translateX(150%) scale(0.85); opacity: 0; }
+  70% { transform: none; opacity: 0; }
+  85%, 100% { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-drag,
+  .logo-animated,
+  .logo-animated .logo-tile,
+  .logo-animated .orbit-spin,
+  .logo-animated .orbit-core,
+  .logo-animated .tidy-row,
+  .pulse-dot::after {
+    animation: none;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
