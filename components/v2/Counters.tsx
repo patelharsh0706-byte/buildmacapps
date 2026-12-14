@@ -23,6 +23,34 @@ function useCountUp(to: number | null) {
   return n;
 }
 
+// One request per page load, shared by every render: React runs effects twice in development,
+// which used to count each visit twice.
+const requests = new Map<string, Promise<Stats>>();
+
+function load(page: string): Promise<Stats> {
+  let request = requests.get(page);
+  if (!request) {
+    const key = `bma-visit:${page}`;
+    let counted = false;
+    try {
+      counted = sessionStorage.getItem(key) !== null;
+      sessionStorage.setItem(key, "1");
+    } catch {}
+    request = fetch("/api/stats", {
+      cache: "no-store",
+      ...(counted
+        ? {}
+        : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ page }) }),
+    }).then((r) => {
+      if (!r.ok) throw new Error(`stats ${r.status}`);
+      return r.json() as Promise<Stats>;
+    });
+    request.catch(() => requests.delete(page));
+    requests.set(page, request);
+  }
+  return request;
+}
+
 /**
  * Live download and visit counts. A visit is counted once per browser tab session
  * (remembered in sessionStorage, not a cookie), so reloading doesn't add to it.
@@ -31,18 +59,13 @@ export function Counters({ page }: { page: string }) {
   const [stats, setStats] = useState<Stats | null>(null);
 
   useEffect(() => {
-    const key = `bma-visit:${page}`;
-    const counted = sessionStorage.getItem(key);
-    const request = counted
-      ? fetch("/api/stats")
-      : fetch("/api/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ page }) });
-    request
-      .then((r) => r.json())
-      .then((s: Stats) => {
-        if (!counted) sessionStorage.setItem(key, "1");
-        setStats(s);
-      })
+    let live = true;
+    load(page)
+      .then((s) => live && setStats(s))
       .catch(() => {});
+    return () => {
+      live = false;
+    };
   }, [page]);
 
   const downloads = useCountUp(stats ? stats.downloads : null);
