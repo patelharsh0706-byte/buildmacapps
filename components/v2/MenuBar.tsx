@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo, OrbitLogo } from "@/components/Logo";
-import { site } from "@/lib/apps";
+import { apps, site } from "@/lib/apps";
 import { Ring, segments } from "./Ring";
 
 // What clicking a segment does in this web copy. The real app opens fans and pickers.
@@ -15,9 +15,8 @@ const results: Record<string, string> = {
   settings: "Opened Displays",
 };
 
+// The menu bar holds the site's own links; the apps get their own strip underneath.
 const menus = [
-  { label: "Orbit", href: "/orbit" },
-  { label: "Tidy", href: "/tidy" },
   { label: "Contribute", href: "/contribute" },
   { label: "GitHub", href: site.github },
 ];
@@ -132,12 +131,12 @@ export function MenuBar() {
     <>
       <div className="v2-menubar fixed inset-x-0 top-0 z-40 flex h-8 items-center justify-between px-3 text-[13px] sm:px-4">
         <nav className="flex min-w-0 items-center gap-4">
-          <Link href="/v2" className="flex shrink-0 items-center gap-1.5 font-semibold">
+          <Link href="/" className="flex shrink-0 items-center gap-1.5 font-semibold">
             <Logo size={17} />
             {site.name}
           </Link>
           {menus.map((m) => (
-            <Link key={m.label} href={m.href} className="v2-menu hidden rounded px-1.5 py-0.5 md:inline">
+            <Link key={m.label} href={m.href} className="v2-menu hidden rounded px-1.5 py-0.5 sm:inline">
               {m.label}
             </Link>
           ))}
@@ -166,6 +165,22 @@ export function MenuBar() {
           </Link>
           <Clock />
         </div>
+      </div>
+
+      {/* Second row: the apps, apart from the site links. Scrolls away with the page. */}
+      <div className="border-b border-line/70">
+        <nav className="flex items-center gap-5 overflow-x-auto whitespace-nowrap px-3 py-2 text-[13px] sm:px-4" aria-label="Our apps">
+          <span className="text-muted">Our apps</span>
+          {apps.map((a) => (
+            <Link key={a.slug} href={`/${a.slug}`} className="group inline-flex items-center gap-1.5">
+              <span className="font-semibold">{a.name}</span>
+              <span className="text-muted transition-colors group-hover:text-fg">
+                {a.kind}
+                {a.status === "soon" && " · soon"} ↗
+              </span>
+            </Link>
+          ))}
+        </nav>
       </div>
 
       {open && (

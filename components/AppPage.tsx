@@ -14,6 +14,7 @@ function Download({ app }: { app: AppInfo }) {
       hasDownload={app.downloadUrl !== null}
       placeholder={app.placeholderDownload}
       repo={app.repo}
+      fileLabel={app.downloadLabel}
     />
   );
 }

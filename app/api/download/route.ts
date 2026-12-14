@@ -7,6 +7,28 @@ import { apps } from "@/lib/apps";
 const file = path.join(process.cwd(), "data", "downloads.jsonl");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Saves the address as a Loops contact with the API key. Upsert, so a returning visitor is not an error.
+ * No confirmation email: Loops applies double opt-in only to its form endpoint. Once
+ * NEXT_PUBLIC_LOOPS_FORM_ID is set, the browser sends the sign-up through that form instead, and this is skipped.
+ * A Loops failure is logged and never blocks the download.
+ */
+async function saveToLoops(email: string, appSlug: string) {
+  const key = process.env.LOOPS_API_KEY?.trim();
+  if (!key || process.env.NEXT_PUBLIC_LOOPS_FORM_ID?.trim()) return;
+  try {
+    const response = await fetch("https://app.loops.so/api/v1/contacts/update", {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, userGroup: appSlug, source: "buildmacapps.com" }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) console.error("Loops contact save failed", response.status, await response.text());
+  } catch (err) {
+    console.error("Loops contact save failed", err);
+  }
+}
+
 export async function POST(request: Request) {
   let body: { email?: unknown; app?: unknown };
   try {
@@ -24,5 +46,6 @@ export async function POST(request: Request) {
   const row = { email, app: app.slug, kind: app.downloadUrl ? "download" : "notify", created_at: new Date().toISOString() };
   await mkdir(path.dirname(file), { recursive: true });
   await appendFile(file, JSON.stringify(row) + "\n");
+  await saveToLoops(email, app.slug);
   return Response.json({ downloadUrl: app.downloadUrl });
 }

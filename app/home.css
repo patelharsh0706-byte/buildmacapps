@@ -1,4 +1,4 @@
-/* Styles for the /v2 sample only. Colours come from the site's tokens in globals.css. */
+/* Styles for the home page. Colours come from the site's tokens in globals.css. */
 
 /* The ring drawing. */
 .v2-ring-plate {
@@ -217,6 +217,28 @@
   .v2-float,
   .v2-caret,
   .v2-hint {
+    animation: none;
+  }
+}
+
+/* Green dot next to the live download count. */
+.v2-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #22a559;
+  box-shadow: 0 0 0 0 rgb(34 165 89 / 0.5);
+  animation: v2-live 2s ease-out infinite;
+}
+
+@keyframes v2-live {
+  to {
+    box-shadow: 0 0 0 6px rgb(34 165 89 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-live-dot {
     animation: none;
   }
 }
