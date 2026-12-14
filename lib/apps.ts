@@ -15,6 +15,8 @@ export type AppInfo = {
   downloadUrl: string | null;
   /** true while downloadUrl points at a stand-in file, not a real build. */
   placeholderDownload: boolean;
+  /** Shown next to the download, e.g. "Orbit-v0.1.dmg · 1.9 MB". */
+  downloadLabel?: string;
   requires: string;
   video?: { src: string; poster: string };
   image?: { src: string; alt: string; width: number; height: number };
@@ -41,8 +43,9 @@ export const apps: AppInfo[] = [
     blurb: "Press ⌥ Space and a ring opens under your pointer: windows, apps, volume, brightness and settings.",
     status: "live",
     repo: "https://github.com/patelharsh0706-byte/Orbit",
-    downloadUrl: "/downloads/Orbit.dmg",
+    downloadUrl: "/downloads/Orbit-v0.1.dmg",
     placeholderDownload: false,
+    downloadLabel: "Orbit-v0.1.dmg · 1.9 MB",
     requires: "macOS 14 or later",
     video: { src: "/media/orbit.mp4", poster: "/media/orbit-poster.jpg" },
     bullets: ["Snap and tile windows", "Switch apps and windows", "Volume, brightness, settings"],
