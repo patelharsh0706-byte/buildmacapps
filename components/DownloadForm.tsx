@@ -7,7 +7,6 @@ type Props = {
   name: string;
   hasDownload: boolean;
   placeholder: boolean;
-  repo: string | null;
   /** The file people get, e.g. "Orbit-v0.1.dmg · 1.9 MB". */
   fileLabel?: string;
 };
@@ -45,7 +44,7 @@ function remembered(): string {
 }
 
 /** Email, then the download starts. A returning visitor's email is prefilled. */
-export function DownloadForm({ slug, name, hasDownload, placeholder, repo, fileLabel }: Props) {
+export function DownloadForm({ slug, name, hasDownload, placeholder, fileLabel }: Props) {
   const fieldId = useId();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
@@ -115,16 +114,6 @@ export function DownloadForm({ slug, name, hasDownload, placeholder, repo, fileL
           <p className="mt-2 rounded-lg bg-soft px-3 py-2 text-xs text-muted">
             Preview site: this is a stand-in file, not the real app yet.
           </p>
-        )}
-        {repo && (
-          <div className="mt-4 flex flex-wrap gap-2 text-sm">
-            <a className="rounded-full border border-line px-3 py-1.5 hover:bg-soft" href={repo}>
-              Star on GitHub
-            </a>
-            <a className="rounded-full border border-line px-3 py-1.5 hover:bg-soft" href="/contribute">
-              I&apos;m a developer
-            </a>
-          </div>
         )}
       </div>
     );

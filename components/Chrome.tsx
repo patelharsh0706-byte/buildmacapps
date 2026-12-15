@@ -30,12 +30,9 @@ export function Header({ current }: { current?: string }) {
           {site.name}
         </Link>
         <div className="flex items-center gap-5 text-sm text-muted">
-          <Link href="/contribute" className="hover:text-fg">
-            Contribute
+          <Link href="/privacy" className="hover:text-fg">
+            Privacy
           </Link>
-          <a href={site.github} className="hover:text-fg">
-            GitHub
-          </a>
         </div>
       </nav>
     </header>
@@ -47,12 +44,9 @@ export function Footer() {
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-8 text-sm text-muted">
         <span>
-          {site.name}. Free and open source. Not made by or affiliated with Apple.
+          {site.name}. Free Mac apps. Not made by or affiliated with Apple.
         </span>
         <div className="flex gap-5">
-          <Link href="/contribute" className="hover:text-fg">
-            Contribute
-          </Link>
           <Link href="/privacy" className="hover:text-fg">
             Privacy
           </Link>
@@ -63,10 +57,10 @@ export function Footer() {
 }
 
 export function Promises() {
-  // DRAFT COPY. "Safe / checked by Apple" is left out until releases are notarized.
+  // DRAFT COPY.
   const items = [
     { title: "Free", body: "No price, no trial, no subscription." },
-    { title: "Open source", body: "All the code is on GitHub for anyone to read." },
+    { title: "Updated monthly", body: "New, useful features every month, free." },
     { title: "Private", body: "The apps run on your Mac. Your files and activity stay there." },
   ];
   return (

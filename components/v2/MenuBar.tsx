@@ -17,8 +17,7 @@ const results: Record<string, string> = {
 
 // The menu bar holds the site's own links; the apps get their own strip underneath.
 const menus = [
-  { label: "Contribute", href: "/contribute" },
-  { label: "GitHub", href: site.github },
+  { label: "Privacy", href: "/privacy" },
 ];
 
 function Clock() {
@@ -129,29 +128,29 @@ export function MenuBar() {
 
   return (
     <>
-      <div className="v2-menubar fixed inset-x-0 top-0 z-40 flex h-8 items-center justify-between px-3 text-[13px] sm:px-4">
-        <nav className="flex min-w-0 items-center gap-4">
-          <Link href="/" className="flex shrink-0 items-center gap-1.5 font-semibold">
-            <Logo size={17} />
+      <div className="v2-menubar fixed inset-x-0 top-0 z-40 flex h-12 items-center justify-between px-4 text-[15px] sm:px-6">
+        <nav className="flex min-w-0 items-center gap-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight">
+            <Logo size={26} />
             {site.name}
           </Link>
           {menus.map((m) => (
-            <Link key={m.label} href={m.href} className="v2-menu hidden rounded px-1.5 py-0.5 sm:inline">
+            <Link key={m.label} href={m.href} className="v2-menu hidden rounded px-2 py-1 sm:inline">
               {m.label}
             </Link>
           ))}
         </nav>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-4">
           {toast && <span className="v2-swap hidden font-medium sm:inline">{toast}</span>}
           <button
             ref={icon}
             type="button"
             onClick={() => (open ? setOpen(false) : openFromIcon())}
-            className={`relative flex h-6 items-center rounded-md px-1.5 ${open ? "bg-fg/15" : "hover:bg-fg/10"}`}
+            className={`relative flex h-8 items-center rounded-md px-2 ${open ? "bg-fg/15" : "hover:bg-fg/10"}`}
             aria-label="Open the live Orbit ring"
           >
             <span className="overflow-hidden rounded-[5px]">
-              <OrbitLogo size={17} />
+              <OrbitLogo size={22} />
             </span>
             {!tried && (
               <span className="v2-hint pointer-events-none absolute right-0 top-[calc(100%+10px)] whitespace-nowrap rounded-full bg-[#ff9455] px-3.5 py-1.5 text-xs font-semibold text-[#2b1206] shadow-lg">
@@ -160,7 +159,7 @@ export function MenuBar() {
               </span>
             )}
           </button>
-          <Link href="/orbit" className="rounded-full bg-fg px-2.5 py-0.5 text-xs font-semibold text-bg">
+          <Link href="/orbit" className="rounded-full bg-fg px-4 py-1.5 text-sm font-semibold text-bg">
             Get Orbit
           </Link>
           <Clock />

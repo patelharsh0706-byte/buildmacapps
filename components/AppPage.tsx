@@ -13,7 +13,6 @@ function Download({ app }: { app: AppInfo }) {
       name={app.name}
       hasDownload={app.downloadUrl !== null}
       placeholder={app.placeholderDownload}
-      repo={app.repo}
       fileLabel={app.downloadLabel}
     />
   );
@@ -39,7 +38,7 @@ export function AppPage({ app, demo, install }: { app: AppInfo; demo?: React.Rea
           <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-card px-4 py-1.5 text-sm shadow-sm">
             <span className="pulse-dot" style={app.status === "live" ? undefined : { background: "var(--accent)" }} />
             <span className="font-semibold">{app.name}</span>
-            <span className="text-muted">· {app.status === "live" ? "Free and open source" : "Coming soon"}</span>
+            <span className="text-muted">· {app.status === "live" ? "Free" : "Coming soon"}</span>
           </p>
           <h1 className="mx-auto mt-6 max-w-4xl text-5xl leading-[1.02] font-bold tracking-tighter text-balance sm:text-7xl">
             {app.tagline}
@@ -59,13 +58,6 @@ export function AppPage({ app, demo, install }: { app: AppInfo; demo?: React.Rea
           <div className="mt-8">
             <Download app={app} />
             <p className="mt-4 text-sm text-muted">Free · {app.requires}</p>
-            {app.repo && (
-              <p className="mt-3 text-sm">
-                <a className="font-medium hover:text-accent" href={app.repo}>
-                  Source on GitHub
-                </a>
-              </p>
-            )}
           </div>
         </section>
 
@@ -154,26 +146,6 @@ export function AppPage({ app, demo, install }: { app: AppInfo; demo?: React.Rea
         <section className="mt-24">
           <Promises />
         </section>
-
-        {app.repo && (
-          <section className="mt-24 rounded-3xl border border-line bg-soft p-8 text-center">
-            <h2 className="text-2xl font-semibold tracking-tight">Built in the open. Make it better.</h2>
-            <p className="mx-auto mt-2 max-w-lg text-muted">
-              {app.name} is everyone&apos;s to improve. If you write code, pick one thing and send it back.
-            </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3 text-sm">
-              <a className="rounded-full bg-fg px-4 py-2 font-medium text-bg" href={app.repo}>
-                View the code
-              </a>
-              <a className="rounded-full border border-line bg-card px-4 py-2" href={`${app.repo}/issues`}>
-                Open issues
-              </a>
-              <a className="rounded-full border border-line bg-card px-4 py-2" href={`${app.repo}/graphs/contributors`}>
-                Contributors
-              </a>
-            </div>
-          </section>
-        )}
 
         <section className="mt-24">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Questions</h2>

@@ -13,11 +13,15 @@ export default function Page() {
         <div className="mt-6 space-y-4 text-muted">
           <p>
             <strong className="text-fg">What we collect.</strong> Your email address, which app you asked for, and
-            when. That&apos;s all.
+            when, plus how you use this website (below).
           </p>
           <p>
             <strong className="text-fg">What it&apos;s for.</strong> Telling you about new versions and new apps.
             We don&apos;t sell or share it.
+          </p>
+          <p>
+            <strong className="text-fg">This website.</strong> We use cookies and an analytics tool to see how
+            visitors use the site, such as clicks, scrolling and page views. Anything you type is hidden.
           </p>
           <p>
             <strong className="text-fg">The apps.</strong> They run on your Mac and send nothing to us.

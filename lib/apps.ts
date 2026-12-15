@@ -10,7 +10,6 @@ export type AppInfo = {
   tagline: string;
   blurb: string;
   status: AppStatus;
-  repo: string | null;
   /** null until a release exists. */
   downloadUrl: string | null;
   /** true while downloadUrl points at a stand-in file, not a real build. */
@@ -30,7 +29,6 @@ export type AppInfo = {
 export const site = {
   name: "Build Mac Apps",
   domain: "buildmacapps.com",
-  github: "https://github.com/patelharsh0706-byte",
 };
 
 // DRAFT COPY: every string below is a draft for Harsh to approve or rewrite.
@@ -42,7 +40,6 @@ export const apps: AppInfo[] = [
     tagline: "Your Mac's controls, one ring away.",
     blurb: "Press ⌥ Space and a ring opens under your pointer: windows, apps, volume, brightness and settings.",
     status: "live",
-    repo: "https://github.com/patelharsh0706-byte/Orbit",
     downloadUrl: "/downloads/Orbit-v0.1.dmg",
     placeholderDownload: false,
     downloadLabel: "Orbit-v0.1.dmg · 3.3 MB",
@@ -90,11 +87,10 @@ export const apps: AppInfo[] = [
       { keys: "Esc", does: "Go back" },
     ],
     faq: [
-      { q: "Is Orbit really free?", a: "Yes. No price, no trial, no paid tier." },
+      { q: "Is Orbit really free?", a: "Yes. No price, no trial, no subscription." },
       { q: "Why do you ask for my email?", a: "So we can tell you when a new version or a new app is out. Nothing else." },
       { q: "Which permissions does it need?", a: "Accessibility, to move windows and change brightness, and Screen Recording, to show window thumbnails. macOS asks for each the first time it is needed." },
       { q: "Can I change the shortcut?", a: "Yes, under Settings… in Orbit's menu bar menu." },
-      { q: "Where is the code?", a: "On GitHub. Read it, build it yourself, or send an improvement." },
     ],
   },
   {
@@ -104,7 +100,6 @@ export const apps: AppInfo[] = [
     tagline: "A messy folder, sorted in one click.",
     blurb: "Pick any folder. Tidy moves loose files into folders by kind, and Undo puts them all back.",
     status: "soon",
-    repo: null,
     downloadUrl: null,
     placeholderDownload: false,
     requires: "macOS 14 or later",

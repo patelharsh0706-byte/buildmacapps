@@ -1,13 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { site } from "@/lib/apps";
 
 const pills = [
   { label: "Orbit", cls: "bg-[#16161a] text-white" },
   { label: "Tidy", cls: "bg-[#3fd4a6] text-[#0b3b2e]" },
-  { label: "Your idea", cls: "bg-white text-[#16161a] border-2 border-dashed border-[#c9c6f5]" },
+  { label: "Next app", cls: "bg-white text-[#16161a] border-2 border-dashed border-[#c9c6f5]" },
   { label: "Build Mac Apps", cls: "bg-gradient-to-b from-[#8f88ff] to-[#4338ca] text-white" },
 ];
 
@@ -107,19 +105,8 @@ export function AppStack() {
           <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-5xl">
             One app at a time.
             <br />
-            Yours could be next.
+            More on the way.
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-muted">
-            Write code? Send one fix, one feature, or one clearer sentence in the docs.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/contribute" className="rounded-full bg-fg px-6 py-3 font-semibold text-bg">
-              Help build the next one
-            </Link>
-            <a href={site.github} className="rounded-full border border-line bg-card px-6 py-3 font-semibold">
-              See the code
-            </a>
-          </div>
         </div>
       </div>
     </section>

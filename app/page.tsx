@@ -7,13 +7,12 @@ import { AppStack } from "@/components/v2/AppStack";
 import { MenuBar } from "@/components/v2/MenuBar";
 import { Stage } from "@/components/v2/Stage";
 import { MusicCarousel } from "@/components/v2/MusicCarousel";
-import { Counters } from "@/components/v2/Counters";
 import { getApp, site } from "@/lib/apps";
 import "./home.css";
 
 // The home page. Every new line of copy here is a DRAFT.
 
-export const metadata: Metadata = { title: { absolute: "Build Mac Apps · Free Mac apps, built in the open" } };
+export const metadata: Metadata = { title: { absolute: "Build Mac Apps · Free Mac apps, made with care" } };
 
 const orbit = getApp("orbit");
 
@@ -122,17 +121,15 @@ const bento: { title: string; body: string; view: React.ReactNode }[] = [
 // DRAFT COPY: the "pricing" section becomes the three promises.
 const promises = [
   { label: "Free", big: "$0", lines: ["No price, no trial", "No subscription", "Nothing locked, nothing expires"] },
-  { label: "Open source", big: "All of it", lines: ["Every line on GitHub", "Read it before you run it", "Fix what bugs you"], best: true },
+  { label: "Updates", big: "Every month", lines: ["New features every month", "Built around what you ask for", "Free, one click to update"], best: true },
   { label: "Private", big: "On your Mac", lines: ["Runs on your Mac", "Your files stay there", "Only checks for updates"] },
 ];
 
 const faq = [
-  { q: "Why are the apps free?", a: "This is a fun project. The goal is good Mac apps that many people build together, not revenue." },
-  { q: "Is it safe to open?", a: "Yes, it's completely safe. Orbit is open source, so you can read every line of its code on GitHub." },
+  { q: "Why are the apps free?", a: "This is a fun project. The goal is good Mac apps that make everyday work quicker." },
+  { q: "Is it safe to open?", a: "Yes. Orbit is signed with a Developer ID and notarized by Apple, so it opens without a warning." },
   { q: "Does Orbit collect any data?", a: "No. Everything runs on your Mac and nothing is sent to us. The only request it makes is for the album cover when Spotify is playing." },
   { q: "Why do you ask for my email?", a: "To tell you when a new version or a new app is out. Nothing else, and you can unsubscribe any time." },
-  { q: "Do I have to contribute?", a: "No. If you write code, we ask you to send one improvement back, but it's a request, not a condition." },
-  { q: "Can I suggest an app?", a: "Yes. Open an issue on GitHub and describe the annoyance you want fixed." },
 ];
 
 // DRAFT COPY: the privacy section. Each line is true of Orbit's code today.
@@ -141,7 +138,6 @@ const privacy = [
   { title: "No account", body: "Nothing to sign up for inside the app. Download it, open it, use it." },
   { title: "No tracking in the apps", body: "No analytics, no crash reporters, no ads. The apps don't report what you do." },
   { title: "Permissions only when needed", body: "Accessibility is asked for only to move windows; music control only the first time you use Media." },
-  { title: "Read every line", body: "The code is open on GitHub, so anyone can check these promises for themselves." },
   { title: "One exception, said plainly", body: "When Spotify is playing, Orbit fetches the album cover from Spotify to tint the ring. That's it." },
 ];
 
@@ -161,7 +157,7 @@ function DownloadButton({ className = "" }: { className?: string }) {
 
 export default function V2() {
   return (
-    <div className="pt-8">
+    <div className="pt-12">
       <MenuBar />
 
       <main>
@@ -200,13 +196,13 @@ export default function V2() {
           <h1 className="mx-auto mt-6 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
             Free Mac apps,
             <br />
-            built in the open<span className="text-accent">.</span>
+            made with care<span className="text-accent">.</span>
           </h1>
           <div className="mt-12">
             <MusicCarousel />
           </div>
           <p className="mx-auto mt-10 max-w-md text-lg text-muted">
-            Small tools that fix everyday Mac annoyances. Download them free, read the code, make them better.
+            Small tools that fix everyday Mac annoyances. Download them free and get new features every month.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <DownloadButton />
@@ -218,11 +214,8 @@ export default function V2() {
               Watch demo
             </a>
           </div>
-          <p className="mt-4 text-sm text-muted">Free · Open source · macOS 14 or later</p>
+          <p className="mt-4 text-sm text-muted">Free · macOS 14 or later</p>
           {orbit.downloadLabel && <p className="mt-1 font-mono text-xs text-muted">{orbit.downloadLabel}</p>}
-          <div>
-            <Counters page="/" />
-          </div>
           <a
             href="#tour"
             className="mt-14 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted shadow-sm"
@@ -293,8 +286,7 @@ export default function V2() {
             ))}
           </div>
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
-            On this website: your email is kept only to tell you about new versions. The visit counter saves the page and the
-            time, with no cookies and no IP address.{" "}
+            On this website: your email is kept only to tell you about new versions.{" "}
             <Link href="/privacy" className="font-medium text-accent">
               Privacy policy →
             </Link>
@@ -361,7 +353,7 @@ export default function V2() {
           <div className="mt-9">
             <DownloadButton />
           </div>
-          <p className="mt-4 text-sm text-muted">Free · Open source · macOS 14 or later</p>
+          <p className="mt-4 text-sm text-muted">Free · macOS 14 or later</p>
           {orbit.downloadLabel && <p className="mt-1 font-mono text-xs text-muted">{orbit.downloadLabel}</p>}
         </section>
       </main>
@@ -369,12 +361,9 @@ export default function V2() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8 text-sm text-muted">
           <span className="flex items-center gap-2">
-            <Logo size={20} /> {site.name}. Free and open source. Not made by or affiliated with Apple.
+            <Logo size={20} /> {site.name}. Free Mac apps. Not made by or affiliated with Apple.
           </span>
           <div className="flex gap-5">
-            <Link href="/contribute" className="hover:text-fg">
-              Contribute
-            </Link>
             <Link href="/privacy" className="hover:text-fg">
               Privacy
             </Link>
