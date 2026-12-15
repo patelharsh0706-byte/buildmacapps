@@ -44,8 +44,14 @@ export async function POST(request: Request) {
   if (!app) return Response.json({ error: "Unknown app." }, { status: 400 });
 
   const row = { email, app: app.slug, kind: app.downloadUrl ? "download" : "notify", created_at: new Date().toISOString() };
-  await mkdir(path.dirname(file), { recursive: true });
-  await appendFile(file, JSON.stringify(row) + "\n");
+  // The local log only works on a writable disk (your Mac). On Vercel the disk is read-only,
+  // so a failed write is skipped: Loops keeps the address and the download still starts.
+  try {
+    await mkdir(path.dirname(file), { recursive: true });
+    await appendFile(file, JSON.stringify(row) + "\n");
+  } catch (err) {
+    console.warn("Local sign-up log skipped", err instanceof Error ? err.message : err);
+  }
   await saveToLoops(email, app.slug);
   return Response.json({ downloadUrl: app.downloadUrl });
 }

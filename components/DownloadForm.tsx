@@ -65,7 +65,8 @@ export function DownloadForm({ slug, name, hasDownload, placeholder, repo, fileL
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, app: slug }),
       });
-      const data = await response.json();
+      // A crashed server sends no JSON; without this, Safari shows "The string did not match the expected pattern."
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error ?? "Something went wrong. Try again.");
       subscribeToLoops(email, slug);
       try {
