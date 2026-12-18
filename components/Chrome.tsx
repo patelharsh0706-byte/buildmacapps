@@ -30,6 +30,9 @@ export function Header({ current }: { current?: string }) {
           {site.name}
         </Link>
         <div className="flex items-center gap-5 text-sm text-muted">
+          <Link href="/changelog" className="hover:text-fg">
+            What&apos;s new
+          </Link>
           <Link href="/privacy" className="hover:text-fg">
             Privacy
           </Link>
@@ -47,6 +50,9 @@ export function Footer() {
           {site.name}. Free Mac apps. Not made by or affiliated with Apple.
         </span>
         <div className="flex gap-5">
+          <Link href="/changelog" className="hover:text-fg">
+            What&apos;s new
+          </Link>
           <Link href="/privacy" className="hover:text-fg">
             Privacy
           </Link>

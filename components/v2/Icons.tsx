@@ -66,6 +66,12 @@ export const icons = {
       <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6" />
     </Svg>
   ),
+  transit: (p: IconProps) => (
+    <Svg {...p}>
+      <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+      <path d="M8 12h8M10 9.5 7.5 12l2.5 2.5M14 9.5l2.5 2.5-2.5 2.5" />
+    </Svg>
+  ),
   folder: (p: IconProps) => (
     <Svg {...p}>
       <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" />

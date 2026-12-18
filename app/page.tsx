@@ -185,11 +185,11 @@ export default function V2() {
           </div>
           {/* DRAFT COPY: small announcement pill, same style as "Scroll to explore". */}
           <Link
-            href="/orbit"
+            href="/changelog"
             className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted shadow-sm transition-transform hover:-translate-y-0.5"
           >
             <span className="v2-live-dot" />
-            <span className="font-medium text-fg">Orbit v0.1 is out</span>
+            <span className="font-medium text-fg">Orbit v0.2 is out</span>
             <span aria-hidden>·</span>
             See what&apos;s new →
           </Link>
@@ -364,6 +364,9 @@ export default function V2() {
             <Logo size={20} /> {site.name}. Free Mac apps. Not made by or affiliated with Apple.
           </span>
           <div className="flex gap-5">
+            <Link href="/changelog" className="hover:text-fg">
+              What&apos;s new
+            </Link>
             <Link href="/privacy" className="hover:text-fg">
               Privacy
             </Link>

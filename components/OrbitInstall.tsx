@@ -38,7 +38,7 @@ export function OrbitInstall() {
       <p className="mt-2 text-muted">No installer. Drag it in, open it, and Orbit waits in your menu bar.</p>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Step n={1} title="Open Orbit-v0.1.dmg and drag Orbit into Applications">
+        <Step n={1} title="Open Orbit-v0.2.dmg and drag Orbit into Applications">
           <div className="w-full max-w-sm overflow-hidden rounded-xl border border-line bg-bg shadow-lg">
             <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
               <span className="size-2.5 rounded-full bg-[#ff5f57]" />

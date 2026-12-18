@@ -17,6 +17,7 @@ const results: Record<string, string> = {
 
 // The menu bar holds the site's own links; the apps get their own strip underneath.
 const menus = [
+  { label: "What's new", href: "/changelog" },
   { label: "Privacy", href: "/privacy" },
 ];
 

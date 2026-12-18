@@ -9,8 +9,8 @@ import { Ring } from "./Ring";
 const scenes: { id: string; tab: string; icon: IconName; title: string; body: string }[] = [
   { id: "ring", tab: "Orbit", icon: "apps", title: "Everything, one ring away.", body: "Press ⌥ Space. Volume, apps, windows and settings open under your pointer." },
   { id: "tile", tab: "Window Tile", icon: "tile", title: "Tile the screen in one move.", body: "Columns or a grid. Pick which window goes where, and Untile puts it all back." },
+  { id: "transit", tab: "Transit", icon: "transit", title: "Every window full screen, in one line.", body: "Swipe with two fingers or press ⌥S to slide from one app to the next." },
   { id: "media", tab: "Media", icon: "media", title: "Your music, without switching apps.", body: "Play, pause and skip Spotify or Music straight from the ring." },
-  { id: "tidy", tab: "Tidy", icon: "folder", title: "A Downloads folder that sorts itself.", body: "Coming next. Tidy files what you download into folders as it lands." },
 ];
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -94,6 +94,67 @@ function TileScene({ progress }: SceneProps) {
   );
 }
 
+// Transit: the tiled windows grow to fill the screen, side by side in one line, then the line
+// slides from app to app as you scroll, with the icon strip moving along at the bottom.
+const transitApps = [
+  { name: "Safari", color: "#6a80e0" },
+  { name: "Notes", color: "#e89a64" },
+  { name: "Finder", color: "#6fb597" },
+];
+const full: Win = { x: 1.5, y: 3, w: 97, h: 94, color: "" };
+const pitch = 99.5; // one window plus a sliver of wallpaper between them
+
+function TransitScene({ progress }: SceneProps) {
+  // 0–30%: each column grows into a full-screen page, side by side. Then two slides, 30–65%
+  // and 65–100%, each easing in and holding a moment on the app it lands on.
+  const grow = ease(clamp((progress - 0.04) / 0.26));
+  const slide = (from: number) => ease(clamp((progress - from) / 0.25));
+  const position = slide(0.32) + slide(0.67);
+  const current = Math.round(position);
+  const wins = transitApps.map((app, i) => {
+    const a = tiled[i];
+    const b = { ...full, x: full.x + i * pitch };
+    const mix = (k: "x" | "y" | "w" | "h") => a[k] + (b[k] - a[k]) * grow;
+    return { x: mix("x") - position * pitch * grow, y: mix("y"), w: mix("w"), h: mix("h"), color: app.color };
+  });
+  const sliding = progress > 0.3 && Math.abs(position - current) > 0.02;
+  return (
+    <>
+      {wins.map((w, i) => (
+        <MockWindow key={i} win={w} label={transitApps[i].name} />
+      ))}
+      {/* Two fingers, while the line is moving. */}
+      <span
+        className="absolute top-[46%] flex gap-2 transition-opacity duration-200"
+        style={{ left: `${58 - (position % 1) * 16}%`, opacity: sliding ? 0.9 : 0 }}
+      >
+        <span className="h-4 w-4 rounded-full bg-white shadow-md" />
+        <span className="h-4 w-4 rounded-full bg-white shadow-md" />
+      </span>
+      {/* The icon strip. */}
+      <div
+        className="absolute bottom-[5%] left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 transition-opacity duration-300"
+        style={{ opacity: grow > 0.9 ? 1 : 0 }}
+      >
+        {transitApps.map((app, i) => (
+          <span
+            key={app.name}
+            className="h-5 w-5 rounded-md transition-all duration-300 sm:h-6 sm:w-6"
+            style={{ background: app.color, opacity: i === current ? 1 : 0.5, transform: `scale(${i === current ? 1.15 : 0.9})` }}
+          />
+        ))}
+        <span className="ml-1 text-[11px] font-medium text-white">{transitApps[current].name}</span>
+      </div>
+      <span
+        className="absolute left-1/2 top-[6%] -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white transition-opacity duration-300"
+        style={{ opacity: grow > 0.9 ? 1 : 0 }}
+      >
+        Scroll to swipe · ⌥S
+      </span>
+    </>
+  );
+}
+
 function MediaScene({ active }: SceneProps) {
   return (
     <>
@@ -109,55 +170,7 @@ function MediaScene({ active }: SceneProps) {
   );
 }
 
-// DRAFT: made-up file names for the Tidy picture.
-const files = [
-  { name: "invoice-march.pdf", kind: "Documents", color: "#e5484d" },
-  { name: "IMG_2041.heic", kind: "Images", color: "#3b8ea5" },
-  { name: "notes.txt", kind: "Documents", color: "#e5484d" },
-  { name: "Figma.dmg", kind: "Installers", color: "#8b6cf0" },
-  { name: "screenshot.png", kind: "Images", color: "#3b8ea5" },
-];
-const kinds = ["Documents", "Images", "Installers"];
-
-function TidyScene({ progress }: SceneProps) {
-  const sorted = progress > 0.35;
-  // Sorted layout: each folder heading, then its files, one row each.
-  const rows: ({ heading: string } | { file: number })[] = kinds.flatMap((k) => [
-    { heading: k },
-    ...files.flatMap((f, i) => (f.kind === k ? [{ file: i }] : [])),
-  ]);
-  const rowTop = (slot: number) => `${17 + slot * 9}%`;
-  const headingSlot = (k: string) => rows.findIndex((r) => "heading" in r && r.heading === k);
-  const top = (i: number) => rowTop(sorted ? rows.findIndex((r) => "file" in r && r.file === i) : i + 0.5);
-  return (
-    <div className="absolute inset-x-[12%] inset-y-[8%] overflow-hidden rounded-xl bg-white/90 shadow-xl dark:bg-[#1b1b21]/95">
-      <div className="flex h-[12%] items-center gap-1.5 border-b border-black/5 px-3 text-xs font-semibold text-[#16161a] dark:border-white/10 dark:text-white">
-        <Icon name="folder" size={14} /> Downloads
-      </div>
-      {kinds.map((k) => (
-        <span
-          key={k}
-          className="absolute left-4 text-[11px] font-semibold uppercase tracking-wide text-[#0b8a6a] transition-opacity duration-500"
-          style={{ top: rowTop(headingSlot(k)), opacity: sorted ? 1 : 0 }}
-        >
-          {k}
-        </span>
-      ))}
-      {files.map((f, i) => (
-        <span
-          key={f.name}
-          className="absolute flex items-center gap-2 text-xs text-[#16161a] transition-all duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] dark:text-white"
-          style={{ top: top(i), left: sorted ? "9%" : "4%" }}
-        >
-          <span className="h-2 w-2 rounded-full" style={{ background: f.color }} />
-          {f.name}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-const sceneViews = { ring: RingScene, tile: TileScene, media: MediaScene, tidy: TidyScene };
+const sceneViews = { ring: RingScene, tile: TileScene, transit: TransitScene, media: MediaScene };
 
 /**
  * The pinned "Mac screen" section: as you scroll, the scene and the line under it change,
