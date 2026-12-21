@@ -26,96 +26,15 @@ const floaters: { icon?: IconName; app?: "orbit" | "tidy"; x: number; y: number;
   { icon: "folder", x: 91, y: 78, d: 1.5, tint: "#3b8ea5" },
 ];
 
-const bento: { title: string; body: string; view: React.ReactNode }[] = [
-  {
-    title: "Windows",
-    body: "Every open window with a live thumbnail. Pick one and it comes forward.",
-    view: (
-      <div className="space-y-1.5">
-        {["Safari · Weekend trains", "Notes · Packing list", "Finder · Downloads"].map((t, i) => (
-          <div key={t} className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs ${i === 1 ? "bg-accent text-accent-fg" : "bg-bg"}`}>
-            <span className="h-4 w-6 rounded-[3px] bg-current opacity-30" />
-            {t}
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    title: "Window Tile",
-    body: "Columns or a 2×2 grid. Choose which window takes which slot.",
-    view: (
-      <div className="grid h-[86px] grid-cols-2 grid-rows-2 gap-1.5">
-        {["#6a80e0", "#e89a64", "#6fb597", "#a585d8"].map((c) => (
-          <span key={c} className="rounded-md" style={{ background: c }} />
-        ))}
-      </div>
-    ),
-  },
-  {
-    title: "Volume and brightness",
-    body: "Point at either one and scroll. No reaching for the function row.",
-    view: (
-      <div className="space-y-3 pt-1">
-        {[
-          { icon: "volume" as const, v: 64 },
-          { icon: "brightness" as const, v: 80 },
-        ].map((r) => (
-          <div key={r.icon} className="flex items-center gap-2.5">
-            <Icon name={r.icon} size={16} className="text-muted" />
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-bg">
-              <span className="block h-full rounded-full bg-accent" style={{ width: `${r.v}%` }} />
-            </span>
-            <span className="w-8 text-right font-mono text-xs text-muted">{r.v}%</span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    title: "Settings",
-    body: "Type a few letters to jump straight to a System Settings page.",
-    view: (
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-2 rounded-lg border border-line bg-bg px-2.5 py-1.5 text-xs">
-          <Icon name="search" size={13} className="text-muted" />
-          disp<span className="v2-caret">|</span>
-        </div>
-        <div className="rounded-lg bg-accent px-2.5 py-1.5 text-xs text-accent-fg">Displays</div>
-      </div>
-    ),
-  },
-  {
-    title: "Apps",
-    body: "The apps you open most, fanned out one click away.",
-    view: (
-      <div className="flex flex-wrap gap-1.5">
-        {["Safari", "Notes", "Mail", "Music", "Calendar"].map((a, i) => (
-          <span key={a} className={`rounded-full px-2.5 py-1 text-xs ${i === 1 ? "bg-accent text-accent-fg" : "bg-bg"}`}>
-            {a}
-          </span>
-        ))}
-      </div>
-    ),
-  },
-  {
-    title: "Clean Space",
-    body: "Hide every app except the windows you just tiled.",
-    view: (
-      <div className="flex h-[86px] items-center gap-3">
-        <div className="relative h-full flex-1 rounded-md bg-bg">
-          {[10, 30, 50].map((l, i) => (
-            <span key={l} className="absolute h-8 w-10 rounded" style={{ left: `${l}%`, top: `${15 + i * 20}%`, background: ["#6a80e0", "#e89a64", "#a585d8"][i] }} />
-          ))}
-        </div>
-        <span className="text-muted">→</span>
-        <div className="grid h-full flex-1 grid-cols-2 gap-1 rounded-md bg-bg p-1">
-          <span className="rounded bg-[#6a80e0]" />
-          <span className="rounded bg-[#e89a64]" />
-        </div>
-      </div>
-    ),
-  },
+// Each clip is Orbit's own ring (v0.2), filmed with made-up windows. They're animated images
+// rather than <video>, so they loop everywhere, including Safari in Low Power Mode.
+const bento: { title: string; body: string; clip: string }[] = [
+  { title: "Windows", body: "Every open window with a live thumbnail. Pick one and it comes forward.", clip: "windows" },
+  { title: "Window Tile", body: "Columns or a 2×2 grid. Choose which window takes which slot.", clip: "tile" },
+  { title: "Volume and brightness", body: "Point at either one and scroll. No reaching for the function row.", clip: "levels" },
+  { title: "Settings", body: "Type a few letters to jump straight to a System Settings page.", clip: "settings" },
+  { title: "Apps", body: "The apps you open most, fanned out one click away.", clip: "apps" },
+  { title: "Clean Space", body: "Hide every app except the windows you just tiled.", clip: "clean" },
 ];
 
 // DRAFT COPY: the "pricing" section becomes the three promises.
@@ -248,10 +167,23 @@ export default function V2() {
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {bento.map((b) => (
-              <div key={b.title} className="flex flex-col rounded-[24px] border border-line bg-card p-5 shadow-sm">
-                <div className="rounded-2xl border border-line bg-soft/60 p-4">{b.view}</div>
-                <h3 className="mt-5 font-semibold">{b.title}</h3>
-                <p className="mt-1 text-sm text-muted">{b.body}</p>
+              <div key={b.title} className="flex flex-col overflow-hidden rounded-[24px] border border-line bg-card shadow-sm">
+                <picture>
+                  <source media="(prefers-reduced-motion: reduce)" srcSet={`/media/feature-${b.clip}-still.webp`} />
+                  <img
+                    src={`/media/feature-${b.clip}.webp`}
+                    alt={`${b.title} in Orbit`}
+                    width={1040}
+                    height={680}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full border-b border-line"
+                  />
+                </picture>
+                <div className="p-5">
+                  <h3 className="font-semibold">{b.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{b.body}</p>
+                </div>
               </div>
             ))}
           </div>
