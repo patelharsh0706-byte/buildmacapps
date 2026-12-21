@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AutoVideo } from "@/components/AutoVideo";
 import { Faq } from "@/components/Chrome";
 import { Logo, OrbitLogo, TidyLogo } from "@/components/Logo";
 import { Icon, type IconName } from "@/components/v2/Icons";
@@ -154,7 +155,7 @@ export default function V2() {
               <p className="mt-2 text-muted">25 seconds, start to finish.</p>
             </div>
             <div className="mt-8 overflow-hidden rounded-[28px] border border-line bg-card shadow-2xl shadow-black/10">
-              <video className="block w-full" src={orbit.video.src} poster={orbit.video.poster} controls muted playsInline preload="metadata" />
+              <AutoVideo className="block w-full" src={orbit.video.src} poster={orbit.video.poster} label="Orbit demo, 25 seconds" />
             </div>
           </section>
         )}

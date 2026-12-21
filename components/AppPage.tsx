@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { AppInfo } from "@/lib/apps";
+import { AutoVideo } from "./AutoVideo";
 import { Faq, Footer, Header, Promises } from "./Chrome";
 import { DownloadForm } from "./DownloadForm";
 import { AppLogo } from "./Logo";
@@ -65,15 +66,11 @@ export function AppPage({ app, demo, install }: { app: AppInfo; demo?: React.Rea
           {demo ? (
             demo
           ) : app.video ? (
-            <video
+            <AutoVideo
               className="w-full rounded-3xl border border-line bg-black shadow-2xl shadow-accent/10"
               src={app.video.src}
               poster={app.video.poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
+              label={`${app.name} demo`}
             />
           ) : app.image ? (
             <div className="flex justify-center rounded-3xl border border-line bg-soft p-8">

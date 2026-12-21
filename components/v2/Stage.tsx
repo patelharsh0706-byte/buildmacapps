@@ -23,9 +23,14 @@ export function Stage() {
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
-  // True when the browser won't start videos by itself (Safari in Low Power Mode). Animated
-  // images still play there, so each scene shows public/media/tour-<id>.webp instead.
+  // True when the tour is on screen or about to be, so its first clip is ready in time.
+  const [near, setNear] = useState(false);
+  // True when the browser won't start videos by itself (Safari in Low Power Mode). Scrolling
+  // counts as a user action, so the video is tried again then. Until it starts, the scene shows
+  // an animated image, public/media/tour-<id>.webp. Safari draws those at 30 fps at most in that
+  // mode, so the video always takes over when it can.
   const [blocked, setBlocked] = useState(false);
+  const [playing, setPlaying] = useState(-1);
   // True when the visitor asked for less motion. The play button shows until they start it.
   const [needsTap, setNeedsTap] = useState(false);
   const started = useRef(false);
@@ -40,6 +45,7 @@ export function Stage() {
       const at = Math.min(Math.max(-r.top / span, 0), 0.999) * scenes.length;
       setIndex(Math.floor(at));
       setVisible(r.top < window.innerHeight && r.bottom > 0);
+      setNear(r.top < window.innerHeight * 2.5 && r.bottom > 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -52,17 +58,39 @@ export function Stage() {
       if (i !== index || !visible) v?.pause();
     });
     const v = videos.current[index];
-    if (!v || !visible || blocked) return;
+    if (!v || !visible) return;
     if (!started.current && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setNeedsTap(true);
       return;
     }
     if (v.currentTime > 0) v.currentTime = 0;
-    v.play().catch((e: DOMException) => {
-      // AbortError only means the scene changed before it started.
-      if (e.name === "NotAllowedError") setBlocked(true);
-    });
-  }, [index, visible, blocked]);
+    let fallback: ReturnType<typeof setTimeout> | undefined;
+    let trying = false;
+    const play = () => {
+      if (trying || !v.paused) return;
+      trying = true;
+      v.play().then(
+        () => {
+          trying = false;
+          clearTimeout(fallback);
+          setBlocked(false);
+        },
+        (e: DOMException) => {
+          trying = false;
+          // AbortError only means the scene changed before it started. The short wait lets a
+          // scroll start the video before the image is fetched.
+          if (e.name === "NotAllowedError") fallback ??= setTimeout(() => setBlocked(true), 300);
+        },
+      );
+    };
+    play();
+    const gestures = ["wheel", "touchend", "pointerdown", "keydown"] as const;
+    gestures.forEach((g) => window.addEventListener(g, play, { passive: true }));
+    return () => {
+      clearTimeout(fallback);
+      gestures.forEach((g) => window.removeEventListener(g, play));
+    };
+  }, [index, visible]);
 
   // Runs inside a click. Starting every clip here lets Safari play the others later without
   // another click; the ones that aren't showing stop again at once.
@@ -111,9 +139,11 @@ export function Stage() {
                 playsInline
                 // Only this clip and the next: loading all of them at once can use up the browser's
                 // connections and leave the one on screen stuck.
-                preload={visible && (i === index || i === index + 1) ? "auto" : "none"}
+                onPlaying={() => setPlaying(i)}
+                onPause={() => setPlaying((p) => (p === i ? -1 : p))}
+                preload={near && (i === index || i === index + 1) ? "auto" : "none"}
               />
-              {blocked && visible && (i === index || i === index + 1) && (
+              {blocked && visible && i === index && playing !== i && (
                 // eslint-disable-next-line @next/next/no-img-element -- next/image would drop the animation
                 <img src={`/media/tour-${s.id}.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" />
               )}
