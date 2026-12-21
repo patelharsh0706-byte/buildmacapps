@@ -48,6 +48,12 @@ export const icons = {
       <path d="M15 6.5v11M19.5 6.5v11" />
     </Svg>
   ),
+  focus: (p: IconProps) => (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" />
+    </Svg>
+  ),
   windows: (p: IconProps) => (
     <Svg {...p}>
       <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
