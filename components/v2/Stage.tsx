@@ -13,6 +13,10 @@ const scenes: { id: string; tab: string; icon: IconName; title: string; body: st
   { id: "focus", tab: "Focus", icon: "focus", title: "Blur everything but your work.", body: "Turn on Focus and the windows you pick stay sharp while the rest softens. Coming in the next update." },
 ];
 
+// How fast the clips play when the browser won't start videos by itself, the only sign a page
+// gets of Low Power Mode. Everyone else sees them at normal speed.
+const LOW_POWER_SPEED = 1.5;
+
 /**
  * The pinned "Mac screen" section: as you scroll, the scene and the line under it change,
  * and the tabs jump straight to a scene. Each scene is a real screen recording of Orbit
@@ -35,6 +39,28 @@ export function Stage() {
   const [needsTap, setNeedsTap] = useState(false);
   const started = useRef(false);
   const current = useRef(0);
+
+  // Loading a clip resets its speed to the default, so set both.
+  const speedUp = () =>
+    videos.current.forEach((v) => {
+      if (v) v.defaultPlaybackRate = v.playbackRate = LOW_POWER_SPEED;
+    });
+
+  // Ask once, before the visitor does anything: after a scroll the browser may say yes even in
+  // Low Power Mode, and we'd never know.
+  useEffect(() => {
+    const v = videos.current[0];
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.play().then(
+      () => {
+        const r = outer.current?.getBoundingClientRect();
+        if (!r || r.top >= window.innerHeight || r.bottom <= 0) v.pause();
+      },
+      (e: DOMException) => {
+        if (e.name === "NotAllowedError") speedUp();
+      },
+    );
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -79,7 +105,9 @@ export function Stage() {
           trying = false;
           // AbortError only means the scene changed before it started. The short wait lets a
           // scroll start the video before the image is fetched.
-          if (e.name === "NotAllowedError") fallback ??= setTimeout(() => setBlocked(true), 300);
+          if (e.name !== "NotAllowedError") return;
+          speedUp();
+          fallback ??= setTimeout(() => setBlocked(true), 300);
         },
       );
     };
