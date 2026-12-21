@@ -23,8 +23,10 @@ export function Stage() {
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
-  // True when the browser won't autoplay (Safari in Low Power Mode) or the visitor asked for
-  // less motion. The play button shows until they start it.
+  // True when the browser won't start videos by itself (Safari in Low Power Mode). Animated
+  // images still play there, so each scene shows public/media/tour-<id>.webp instead.
+  const [blocked, setBlocked] = useState(false);
+  // True when the visitor asked for less motion. The play button shows until they start it.
   const [needsTap, setNeedsTap] = useState(false);
   const started = useRef(false);
   const current = useRef(0);
@@ -50,20 +52,17 @@ export function Stage() {
       if (i !== index || !visible) v?.pause();
     });
     const v = videos.current[index];
-    if (!v || !visible) return;
+    if (!v || !visible || blocked) return;
     if (!started.current && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setNeedsTap(true);
       return;
     }
     if (v.currentTime > 0) v.currentTime = 0;
-    v.play().then(
-      () => setNeedsTap(false),
-      (e: DOMException) => {
-        // AbortError only means the scene changed before it started.
-        if (e.name === "NotAllowedError") setNeedsTap(true);
-      },
-    );
-  }, [index, visible]);
+    v.play().catch((e: DOMException) => {
+      // AbortError only means the scene changed before it started.
+      if (e.name === "NotAllowedError") setBlocked(true);
+    });
+  }, [index, visible, blocked]);
 
   // Runs inside a click. Starting every clip here lets Safari play the others later without
   // another click; the ones that aren't showing stop again at once.
@@ -114,6 +113,10 @@ export function Stage() {
                 // connections and leave the one on screen stuck.
                 preload={visible && (i === index || i === index + 1) ? "auto" : "none"}
               />
+              {blocked && visible && (i === index || i === index + 1) && (
+                // eslint-disable-next-line @next/next/no-img-element -- next/image would drop the animation
+                <img src={`/media/tour-${s.id}.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              )}
             </div>
           ))}
           {needsTap && (
