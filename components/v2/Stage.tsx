@@ -9,8 +9,7 @@ const scenes: { id: string; tab: string; icon: IconName; title: string; body: st
   { id: "tile", tab: "Window Tile", icon: "tile", title: "Tile the screen in one move.", body: "Columns or a grid. Pick which window goes where, and Untile puts it all back." },
   { id: "transit", tab: "Transit", icon: "transit", title: "Every window full screen, in one line.", body: "Swipe with two fingers or press ⌥S to slide from one app to the next." },
   { id: "media", tab: "Media", icon: "media", title: "Your music, without switching apps.", body: "Play, pause and skip Spotify or Music straight from the ring." },
-  // DRAFT COPY. Focus isn't in the v0.2 download yet: drop the last sentence when it ships.
-  { id: "focus", tab: "Focus", icon: "focus", title: "Blur everything but your work.", body: "Turn on Focus and the windows you pick stay sharp while the rest softens. Coming in the next update." },
+  { id: "focus", tab: "Focus", icon: "focus", title: "Blur everything but your work.", body: "Turn on Focus and the windows you pick stay sharp while the rest softens." },
 ];
 
 // How fast the clips play when the browser won't start videos by itself, the only sign a page
