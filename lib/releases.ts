@@ -17,6 +17,20 @@ export type Release = {
 export const releases: Release[] = [
   {
     app: "orbit",
+    version: "0.3",
+    date: "2026-12-22",
+    title: "Focus: blur everything but your work.",
+    added: [
+      "Focus: turn it on from the ring or Orbit's menu, then pick the windows you want. They come forward and stay sharp while everything else blurs.",
+      "Layouts: two windows sit side by side. Pick more and choose how they tile, from one big and two stacked to columns, rows or a grid.",
+      "Turn Focus off and your windows go back where they were.",
+      "Make it yours: Soft, Deep or Dark, with sliders for blur, dim and grain, and a tint.",
+      "Sessions: set 25 or 50 minutes, and a ring on Orbit's menu bar icon counts down.",
+    ],
+    improved: ["Orbit's menu is now a glass panel, with every control in one place."],
+  },
+  {
+    app: "orbit",
     version: "0.2",
     date: "2026-12-18",
     title: "Transit: every window full screen, in one line.",

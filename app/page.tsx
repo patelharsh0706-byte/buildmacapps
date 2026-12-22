@@ -109,7 +109,7 @@ export default function V2() {
             className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted shadow-sm transition-transform hover:-translate-y-0.5"
           >
             <span className="v2-live-dot" />
-            <span className="font-medium text-fg">Orbit v0.2 is out</span>
+            <span className="font-medium text-fg">Orbit v0.3 is out</span>
             <span aria-hidden>·</span>
             See what&apos;s new →
           </Link>
