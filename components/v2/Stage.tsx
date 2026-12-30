@@ -16,6 +16,9 @@ const scenes: { id: string; tab: string; icon: IconName; title: string; body: st
 // gets of Low Power Mode. Everyone else sees them at normal speed.
 const LOW_POWER_SPEED = 1.5;
 
+/** Only what crosses the middle of the screen plays, so two sections never play at once. */
+const inMiddle = (r: DOMRect) => r.top < window.innerHeight / 2 && r.bottom > window.innerHeight / 2;
+
 /**
  * The pinned "Mac screen" section: as you scroll, the scene and the line under it change,
  * and the tabs jump straight to a scene. Each scene is a real screen recording of Orbit
@@ -53,7 +56,7 @@ export function Stage() {
     v.play().then(
       () => {
         const r = outer.current?.getBoundingClientRect();
-        if (!r || r.top >= window.innerHeight || r.bottom <= 0) v.pause();
+        if (!r || !inMiddle(r)) v.pause();
       },
       (e: DOMException) => {
         if (e.name === "NotAllowedError") speedUp();
@@ -69,7 +72,7 @@ export function Stage() {
       const span = r.height - window.innerHeight;
       const at = Math.min(Math.max(-r.top / span, 0), 0.999) * scenes.length;
       setIndex(Math.floor(at));
-      setVisible(r.top < window.innerHeight && r.bottom > 0);
+      setVisible(inMiddle(r));
       setNear(r.top < window.innerHeight * 2.5 && r.bottom > 0);
     };
     onScroll();

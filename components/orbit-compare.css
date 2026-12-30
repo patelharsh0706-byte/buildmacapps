@@ -1,0 +1,90 @@
+/* The drawn desktops on the Orbit page. --u is one unit of the 1000-wide drawing. */
+.oc-pair { display: grid; gap: 20px; margin-top: 16px; }
+@media (min-width: 720px) { .oc-pair { grid-template-columns: 1fr 1fr; } }
+.oc-frame { container-type: inline-size; position: relative; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
+.oc-side.is-orbit .oc-frame { box-shadow: 0 0 0 2px var(--accent), 0 18px 40px -16px color-mix(in srgb, var(--accent) 45%, transparent); }
+.oc figcaption { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+.oc-side.is-orbit figcaption b { color: var(--accent); }
+.oc-moves { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.oc-moves > span { display: flex; gap: 5px; }
+.oc-moves i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.oc-moves i[data-on] { background: var(--fg); border-color: var(--fg); }
+.is-orbit .oc-moves i[data-on] { background: var(--accent); border-color: var(--accent); }
+
+.oc-scene { --u: calc(100cqw / 1000); position: relative; height: calc(var(--u) * 640); overflow: hidden; color: #16161a; font-size: calc(var(--u) * 21); line-height: 1.25; user-select: none; background: linear-gradient(150deg, #cfd8e6, #b9b4cf 55%, #d9b9a8); }
+.oc-scene i { display: block; }
+.oc-menubar { position: absolute; inset: 0 0 auto; height: calc(var(--u) * 26); display: flex; justify-content: flex-end; align-items: center; gap: calc(var(--u) * 12); padding: 0 calc(var(--u) * 16); background: rgb(255 255 255 / 0.55); }
+.oc-menubar i { width: calc(var(--u) * 14); height: calc(var(--u) * 10); border-radius: 3px; background: rgb(0 0 0 / 0.35); }
+
+.oc-win { --tint: #eee; position: absolute; overflow: hidden; border-radius: calc(var(--u) * 14); background: #fff; box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 30) rgb(20 20 40 / 0.28), 0 0 0 1px rgb(20 20 40 / 0.12); transition: left 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), top 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), width 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), height 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), filter 0.5s, opacity 0.5s; }
+.oc-win[data-blur] { filter: blur(calc(var(--u) * 11)); opacity: 0.8; }
+.oc-safari { --tint: #cfe3ff; }
+.oc-notes { --tint: #ffe9a8; }
+.oc-calendar { --tint: #ffd0cc; }
+.oc-messages { --tint: #c9f2cf; }
+.oc-mail { --tint: #d3e9fb; }
+.oc-bar { display: flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 14); background: var(--tint); white-space: nowrap; }
+.oc-bar i { flex: none; width: calc(var(--u) * 13); height: calc(var(--u) * 13); border-radius: 50%; background: rgb(0 0 0 / 0.2); }
+.oc-bar b { margin-left: calc(var(--u) * 8); font-weight: 600; }
+.oc-body { display: flex; flex-direction: column; gap: calc(var(--u) * 15); padding: calc(var(--u) * 18); }
+.oc-line { height: calc(var(--u) * 11); border-radius: 99px; background: #e4e4ea; }
+.oc .w85 { width: 85%; } .oc .w70 { width: 70%; } .oc .w45 { width: 45%; }
+.oc-photo { height: calc(var(--u) * 78); border-radius: calc(var(--u) * 10); background: linear-gradient(120deg, #8fb8f0, #f3c08f); }
+.oc-h { font-weight: 700; font-size: 1.2em; }
+.oc-code { white-space: nowrap; }
+.oc-code b { padding: 0 0.2em; border-radius: 0.2em; font-weight: 700; }
+.oc-code b[data-on] { background: #a9cdff; }
+.oc-code .oc-new { background: color-mix(in srgb, var(--accent) 22%, #fff); animation: oc-pop 0.3s ease-out; }
+.oc-caret { display: inline-block; width: 2px; height: 1.1em; vertical-align: -0.15em; background: #16161a; }
+.oc-chat { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
+.oc-chat i { flex: none; height: calc(var(--u) * 32); border-radius: 99px; background: #e9e9ee; }
+.oc-chat .me { align-self: flex-end; background: #7fd48b; }
+.oc-chat .new { background: #d5d5de; animation: oc-pop 0.3s ease-out; }
+.oc-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(var(--u) * 8); }
+.oc-cal i { height: calc(var(--u) * 38); border-radius: calc(var(--u) * 7); background: #f0f0f4; }
+.oc-cal i[data-on] { background: #ff9d94; }
+.oc-body > .oc-mail { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.oc-body > .oc-mail > i:first-child { flex: none; width: calc(var(--u) * 30); height: calc(var(--u) * 30); border-radius: 50%; background: #c9dcf0; }
+
+.oc-ring { position: absolute; z-index: 20; filter: drop-shadow(0 calc(var(--u) * 14) calc(var(--u) * 24) rgb(0 0 0 / 0.4)); animation: oc-pop 0.15s ease-out; }
+.oc-wedge { fill: #434348; }
+.oc-wedge[data-on] { fill: var(--accent); }
+.oc-fan { position: absolute; z-index: 21; left: calc(var(--u) * 690); top: calc(var(--u) * 196); display: grid; gap: calc(var(--u) * 10); }
+.oc-fan span { padding: calc(var(--u) * 13) calc(var(--u) * 24); border-radius: 99px; background: #2b2b2f; color: #fff; font-weight: 600; animation: oc-pop 0.15s ease-out; }
+.oc-fan [data-on] { background: var(--accent); }
+.oc-panel { position: absolute; z-index: 20; right: calc(var(--u) * 24); top: calc(var(--u) * 44); width: calc(var(--u) * 340); padding: calc(var(--u) * 20); border-radius: calc(var(--u) * 26); background: #f6f6f9; box-shadow: 0 calc(var(--u) * 16) calc(var(--u) * 44) rgb(20 20 40 / 0.4); animation: oc-pop 0.15s ease-out; }
+.oc-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 14); font-size: 0.8em; text-align: center; }
+.oc-picks span { padding: calc(var(--u) * 10) 0; border-radius: calc(var(--u) * 14); background: #fff; border: calc(var(--u) * 3) solid transparent; }
+.oc-picks span[data-on] { border-color: var(--accent); }
+.oc-picks i { width: calc(var(--u) * 40); height: calc(var(--u) * 40); margin: 0 auto calc(var(--u) * 6); border-radius: calc(var(--u) * 10); background: var(--tint); }
+.oc-clips { top: calc(var(--u) * 100); }
+.oc-clips p { margin-top: calc(var(--u) * 10); padding: calc(var(--u) * 12) calc(var(--u) * 16); border-radius: calc(var(--u) * 12); background: #fff; }
+.oc-clips .oc-search { background: #e9e9ef; color: #6b6b76; }
+.oc-clips p[data-on] { background: var(--accent); color: #fff; }
+.oc-cursor { position: absolute; z-index: 30; left: 0; top: 0; width: calc(var(--u) * 42); height: calc(var(--u) * 42); transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.3, 1); }
+
+/* What's being done right now. A key press looks like a key. */
+.oc-does { position: absolute; z-index: 40; left: 50%; bottom: 12px; translate: -50% 0; padding: 6px 14px; border-radius: 99px; background: #16161a; color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; animation: oc-pop 0.15s ease-out; }
+.oc-does[data-key] { border-radius: 9px; background: #fff; color: #16161a; box-shadow: 0 3px 0 #b9b9c2, 0 8px 18px rgb(0 0 0 / 0.25); }
+
+/* Phones: the same drawing, with the words, ring and pointer drawn larger so they can be read.
+   Panel positions are set so the pointer still lands on Notes, 3 columns and the third clip. */
+@container (max-width: 440px) {
+  .oc-scene { font-size: calc(var(--u) * 31); }
+  .oc-bar { height: calc(var(--u) * 52); }
+  .oc-wide { display: none; }
+  .oc-cap { display: inline-block; margin-right: 0.3em; }
+  .oc-cap::first-letter { text-transform: uppercase; }
+  .oc-ring { scale: 1.2; }
+  .oc-fan { left: calc(var(--u) * 716); }
+  .oc-panel { width: calc(var(--u) * 430); }
+  .oc-clips { top: calc(var(--u) * 86); }
+  .oc-clips p { padding-block: calc(var(--u) * 6); }
+  .oc-cursor { width: calc(var(--u) * 60); height: calc(var(--u) * 60); }
+  .oc-does { bottom: 8px; padding: 5px 12px; }
+}
+
+@keyframes oc-pop { from { transform: scale(0.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .oc *, .oc *::before { animation: none !important; transition: none !important; }
+}

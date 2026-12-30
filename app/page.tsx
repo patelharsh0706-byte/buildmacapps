@@ -5,6 +5,7 @@ import { Faq } from "@/components/Chrome";
 import { Logo, OrbitLogo, TidyLogo } from "@/components/Logo";
 import { Icon, type IconName } from "@/components/v2/Icons";
 import { AppStack } from "@/components/v2/AppStack";
+import { Bento, type BentoCard } from "@/components/v2/Bento";
 import { MenuBar } from "@/components/v2/MenuBar";
 import { Stage } from "@/components/v2/Stage";
 import { MusicCarousel } from "@/components/v2/MusicCarousel";
@@ -28,14 +29,14 @@ const floaters: { icon?: IconName; app?: "orbit" | "tidy"; x: number; y: number;
 ];
 
 // Each clip is Orbit's own ring (v0.2), filmed with made-up windows. They're animated images
-// rather than <video>, so they loop everywhere, including Safari in Low Power Mode.
-const bento: { title: string; body: string; clip: string }[] = [
-  { title: "Windows", body: "Every open window with a live thumbnail. Pick one and it comes forward.", clip: "windows" },
-  { title: "Window Tile", body: "Columns or a 2×2 grid. Choose which window takes which slot.", clip: "tile" },
-  { title: "Volume and brightness", body: "Point at either one and scroll. No reaching for the function row.", clip: "levels" },
-  { title: "Settings", body: "Type a few letters to jump straight to a System Settings page.", clip: "settings" },
-  { title: "Apps", body: "The apps you open most, fanned out one click away.", clip: "apps" },
-  { title: "Clean Space", body: "Hide every app except the windows you just tiled.", clip: "clean" },
+// rather than <video>, so they play everywhere, including Safari in Low Power Mode.
+const bento: BentoCard[] = [
+  { title: "Windows", body: "Every open window with a live thumbnail. Pick one and it comes forward.", clip: "windows", ms: 5793 },
+  { title: "Window Tile", body: "Columns or a 2×2 grid. Choose which window takes which slot.", clip: "tile", ms: 6954 },
+  { title: "Volume and brightness", body: "Point at either one and scroll. No reaching for the function row.", clip: "levels", ms: 4941 },
+  { title: "Settings", body: "Type a few letters to jump straight to a System Settings page.", clip: "settings", ms: 4501 },
+  { title: "Apps", body: "The apps you open most, fanned out one click away.", clip: "apps", ms: 4494 },
+  { title: "Clean Space", body: "Hide every app except the windows you just tiled.", clip: "clean", ms: 6363 },
 ];
 
 // DRAFT COPY: the "pricing" section becomes the three promises.
@@ -57,7 +58,7 @@ const privacy = [
   { title: "Runs on your Mac", body: "Volume, windows, apps and media are all handled on your Mac. There's no Orbit server for them to go to." },
   { title: "No account", body: "Nothing to sign up for inside the app. Download it, open it, use it." },
   { title: "No tracking in the apps", body: "No analytics, no crash reporters, no ads. The apps don't report what you do." },
-  { title: "Permissions only when needed", body: "Accessibility is asked for only to move windows; music control only the first time you use Media." },
+  { title: "Permissions only when needed", body: "Accessibility is asked for only to move windows and paste clips; music control only the first time you use Media." },
   { title: "One exception, said plainly", body: "When Spotify is playing, Orbit fetches the album cover from Spotify to tint the ring. That's it." },
 ];
 
@@ -109,7 +110,7 @@ export default function V2() {
             className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted shadow-sm transition-transform hover:-translate-y-0.5"
           >
             <span className="v2-live-dot" />
-            <span className="font-medium text-fg">Orbit v0.3 is out</span>
+            <span className="font-medium text-fg">Orbit v0.4 is out</span>
             <span aria-hidden>·</span>
             See what&apos;s new →
           </Link>
@@ -166,28 +167,7 @@ export default function V2() {
             <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">More in the ring.</h2>
             <p className="mx-auto mt-3 max-w-lg text-muted">Seven slices, each one a shortcut you&apos;d otherwise hunt for.</p>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {bento.map((b) => (
-              <div key={b.title} className="flex flex-col overflow-hidden rounded-[24px] border border-line bg-card shadow-sm">
-                <picture>
-                  <source media="(prefers-reduced-motion: reduce)" srcSet={`/media/feature-${b.clip}-still.webp`} />
-                  <img
-                    src={`/media/feature-${b.clip}.webp`}
-                    alt={`${b.title} in Orbit`}
-                    width={1040}
-                    height={680}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full border-b border-line"
-                  />
-                </picture>
-                <div className="p-5">
-                  <h3 className="font-semibold">{b.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{b.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Bento cards={bento} />
           <p className="mt-8 text-center">
             <Link href="/orbit" className="font-medium text-accent">
               Everything Orbit does →

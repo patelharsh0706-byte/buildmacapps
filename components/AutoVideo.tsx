@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * A video with controls that starts by itself once it's in view and pauses when it isn't.
+ * A video with controls that starts by itself once it reaches the middle of the screen and
+ * pauses when it leaves, so it never plays alongside another section.
  * Safari won't start videos on its own in Low Power Mode, but scrolling counts as a user action,
  * so it's tried again then. If the visitor pauses it, it stays paused.
  */
@@ -52,7 +53,7 @@ export function AutoVideo({ src, poster, label, className }: { src: string; post
         if (inView) play();
         else stop();
       },
-      { threshold: 0.4 },
+      { rootMargin: "-50% 0px -50% 0px" },
     );
     seen.observe(v);
     v.addEventListener("pause", onPause);

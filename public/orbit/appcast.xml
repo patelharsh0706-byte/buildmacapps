@@ -3,6 +3,14 @@
     <channel>
         <title>Orbit</title>
         <item>
+            <title>0.4</title>
+            <pubDate>Wed, 30 Dec 2026 14:33:54 +0800</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://buildmacapps.com/downloads/Orbit-v0.4.dmg" length="5173967" type="application/octet-stream" sparkle:edSignature="rGQTuQmXFLxbjf/SuzCdMW8n4dTcYq/VFKcFSeLqcycDOeR5UmVBX0B1jF8nlLME5E8DD4PLm2FyZe5Cfw6XCw=="/>
+        </item>
+        <item>
             <title>0.3</title>
             <pubDate>Tue, 22 Dec 2026 21:09:05 +0800</pubDate>
             <sparkle:version>3</sparkle:version>
