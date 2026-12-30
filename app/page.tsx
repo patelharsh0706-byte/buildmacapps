@@ -57,7 +57,7 @@ const privacy = [
   { title: "Runs on your Mac", body: "Volume, windows, apps and media are all handled on your Mac. There's no Orbit server for them to go to." },
   { title: "No account", body: "Nothing to sign up for inside the app. Download it, open it, use it." },
   { title: "No tracking in the apps", body: "No analytics, no crash reporters, no ads. The apps don't report what you do." },
-  { title: "Permissions only when needed", body: "Accessibility is asked for only to move windows; music control only the first time you use Media." },
+  { title: "Permissions only when needed", body: "Accessibility is asked for only to move windows and paste clips; music control only the first time you use Media." },
   { title: "One exception, said plainly", body: "When Spotify is playing, Orbit fetches the album cover from Spotify to tint the ring. That's it." },
 ];
 
@@ -109,7 +109,7 @@ export default function V2() {
             className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted shadow-sm transition-transform hover:-translate-y-0.5"
           >
             <span className="v2-live-dot" />
-            <span className="font-medium text-fg">Orbit v0.3 is out</span>
+            <span className="font-medium text-fg">Orbit v0.4 is out</span>
             <span aria-hidden>·</span>
             See what&apos;s new →
           </Link>

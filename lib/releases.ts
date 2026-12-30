@@ -17,6 +17,19 @@ export type Release = {
 export const releases: Release[] = [
   {
     app: "orbit",
+    version: "0.4",
+    date: "2026-12-30",
+    title: "Clips: find anything you copied.",
+    added: [
+      "Clips: Orbit now keeps what you copy, including text, links, pictures and files. Press ⌥V, or open it from the ring or Orbit's menu, then search and click one to paste it. Pasting needs Accessibility permission; without it, a click copies.",
+      "Clips is on after you update. It keeps your last 50 copies for 7 days, on your Mac. Pinned clips stay longer, and copies marked as passwords are skipped.",
+      "Don't want it? Turn Clips off in Settings, from Orbit's menu. That also deletes everything it kept.",
+      "The welcome window has new pages for Focus and Clips. Open it any time from Orbit's menu.",
+    ],
+    improved: ["Focus now tells you what to do when there are no windows to pick."],
+  },
+  {
+    app: "orbit",
     version: "0.3",
     date: "2026-12-22",
     title: "Focus: blur everything but your work.",
