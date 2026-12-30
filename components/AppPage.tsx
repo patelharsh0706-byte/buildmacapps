@@ -21,9 +21,11 @@ function Download({ app }: { app: AppInfo }) {
 
 /**
  * The template every app page shares. `demo` replaces the video or image under the hero;
- * `install` is shown right after it.
+ * `install` is shown right after it, and `compare` replaces the comparison table.
  */
-export function AppPage({ app, demo, install }: { app: AppInfo; demo?: React.ReactNode; install?: React.ReactNode }) {
+type Props = { app: AppInfo; demo?: React.ReactNode; install?: React.ReactNode; compare?: React.ReactNode };
+
+export function AppPage({ app, demo, install, compare }: Props) {
   return (
     <div className={`contents theme-${app.slug}`}>
       <Header current={app.slug} />
@@ -101,29 +103,33 @@ export function AppPage({ app, demo, install }: { app: AppInfo; demo?: React.Rea
         </section>
 
         <section className="mt-24">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Your Mac today, or with {app.name}?
-          </h2>
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-card">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="text-muted">
-                <tr className="border-b border-line">
-                  <th className="px-5 py-3 font-medium">Task</th>
-                  <th className="px-5 py-3 font-medium">Mac today</th>
-                  <th className="px-5 py-3 font-medium text-accent">{app.name}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {app.compare.map((row) => (
-                  <tr key={row.task}>
-                    <td className="px-5 py-3 font-medium">{row.task}</td>
-                    <td className="px-5 py-3 text-muted">{row.mac}</td>
-                    <td className="px-5 py-3">{row.app}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {compare ?? (
+            <>
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                Your Mac today, or with {app.name}?
+              </h2>
+              <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-card">
+                <table className="w-full min-w-[560px] text-left text-sm">
+                  <thead className="text-muted">
+                    <tr className="border-b border-line">
+                      <th className="px-5 py-3 font-medium">Task</th>
+                      <th className="px-5 py-3 font-medium">Mac today</th>
+                      <th className="px-5 py-3 font-medium text-accent">{app.name}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {app.compare.map((row) => (
+                      <tr key={row.task}>
+                        <td className="px-5 py-3 font-medium">{row.task}</td>
+                        <td className="px-5 py-3 text-muted">{row.mac}</td>
+                        <td className="px-5 py-3">{row.app}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </section>
 
         {app.keys.length > 0 && (
