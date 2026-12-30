@@ -22,11 +22,14 @@ export const releases: Release[] = [
     title: "Clips: find anything you copied.",
     added: [
       "Clips: Orbit now keeps what you copy, including text, links, pictures and files. Press ⌥V, or open it from the ring or Orbit's menu, then search and click one to paste it. Pasting needs Accessibility permission; without it, a click copies.",
-      "Clips is on after you update. It keeps your last 50 copies for 7 days, on your Mac. Pinned clips stay longer, and copies marked as passwords are skipped.",
+      "Clips is on after you update. It keeps your last 50 copies for 7 days, on your Mac. Pinned clips stay longer, and copies marked as passwords are skipped. Time Machine leaves clips out, so they can't be restored from a backup.",
       "To stop Orbit keeping your copies, open Orbit's menu, click Settings and switch off “Keep what I copy”. This also deletes the copies it kept.",
-      "The welcome window has new pages for Focus and Clips. Open it any time from Orbit's menu.",
+      "The welcome window has new pages for Focus and Clips. If you're updating, the Clips page opens once by itself. Open the rest any time from Orbit's menu.",
     ],
-    improved: ["Focus now tells you what to do when there are no windows to pick."],
+    improved: [
+      "Focus now tells you what to do when there are no windows to pick.",
+      "Going through the welcome window again no longer turns off Open at login.",
+    ],
   },
   {
     app: "orbit",
